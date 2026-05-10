@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stok Takibi</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="loader">
+    <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
+    <p>Yükleniyor...</p>
+  </div>
+</div>
+
+<div class="app" style="display:none;">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <i class="fa-solid fa-boxes-stacked"></i>
+      <span id="systemNameDisplay">Stok Takibi</span>
+    </div>
+    <nav>
+      <button class="active" onclick="navigate('dashboard', event)">
+        <i class="fa-solid fa-house"></i> Dashboard
+      </button>
+      <button onclick="navigate('depo', event)">
+        <i class="fa-solid fa-warehouse"></i> Depo
+      </button>
+      <button onclick="navigate('products', event)">
+        <i class="fa-solid fa-box"></i> Ürünler
+      </button>
+      <button onclick="navigate('settings', event)">
+        <i class="fa-solid fa-gear"></i> Ayarlar
+      </button>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <h2 id="title">Dashboard</h2>
+      <div class="userBox" onclick="toggleUserMenu(event)">
+        <div class="avatar">S</div>
+        <div class="userInfo">
+          <b id="currentUser">Admin</b>
+          <small>Sistem</small>
+        </div>
+        <i class="fa-solid fa-chevron-down"></i>
+        <div class="dropdown" id="userMenu">
+          <button onclick="openLogin()">Kullanıcı Değiştir</button>
+          <button onclick="logout()">Çıkış Yap</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- PAGES -->
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page">
+      <div class="cards">
+        <div class="card"><b>Toplam Ürün</b><p id="totalProducts">0</p></div>
+        <div class="card"><b>Toplam Depo</b><p id="totalDepo">0</p></div>
+        <div class="card"><b>Toplam Stok Değeri</b><p id="totalValue">0.00</p></div>
+      </div>
+    </section>
+
+    <!-- DEPO -->
+    <section id="depo" class="page hidden">
+      <h3>Depo Yönetimi</h3>
+      <div class="depoControls">
+        <input id="depoSearch" placeholder="Depo ara..." onkeyup="filterDepo()">
+      </div>
+      <div class="depoForm">
+        <input id="depoName" placeholder="Depo Adı">
+        <input id="depoLocation" placeholder="Konum">
+        <button class="admin-only" onclick="addDepo()">Depo Ekle</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Depo Adı</th>
+            <th>Konum</th>
+            <th>Tarih</th>
+            <th class="admin-only">İşlem</th>
+          </tr>
+        </thead>
+        <tbody id="depoList"></tbody>
+      </table>
+    </section>
+
+    <!-- ÜRÜNLER -->
+    <section id="products" class="page hidden">
+      <h3>Ürünler</h3>
+      <div class="productForm">
+        <input id="productName" placeholder="Ürün Adı">
+        <input id="productQty" type="number" placeholder="Adet">
+        <input id="productPrice" type="number" placeholder="Fiyat">
+        <select id="productDepo"></select>
+        <button class="admin-only" onclick="addProduct()">Ekle</button>
+      </div>
+      <div class="productControls">
+        <input id="productSearch" placeholder="Ürün ara..." onkeyup="filterProduct()">
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Ürün</th>
+            <th>Adet</th>
+            <th>Fiyat</th>
+            <th>Toplam</th>
+            <th>Depo</th>
+            <th class="admin-only">Sil</th>
+          </tr>
+        </thead>
+        <tbody id="productList"></tbody>
+      </table>
+    </section>
+
+    <!-- AYARLAR -->
+    <section id="settings" class="page hidden">
+      <h3>Sistem Ayarları</h3>
+      <div class="settingsForm">
+        <input id="systemName" placeholder="Sistem Adı">
+        <select id="themeSelect">
+          <option value="light">Açık Tema</option>
+          <option value="dark">Koyu Tema</option>
+        </select>
+        <button onclick="saveSettings()">Kaydet</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal" id="loginModal">
+  <div class="modalBox">
+    <h3>Kullanıcı Girişi</h3>
+    <input id="u" placeholder="Kullanıcı">
+    <input id="p" type="password" placeholder="Şifre">
+    <button onclick="login()">Giriş Yap</button>
+    <button class="danger" onclick="closeLogin()">İptal</button>
+  </div>
+</div>
+
+<script src="./js/dashboard.js"></script>
+</body>
+</html>

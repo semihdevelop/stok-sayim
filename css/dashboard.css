@@ -1,0 +1,76 @@
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Open Sans",sans-serif;}
+body{background:#f4f5f7;color:#111827;}
+.hidden{display:none;}
+button{cursor:pointer;}
+
+/* LOADING */
+#loading{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;background:#fff;z-index:1000;}
+#loading .loader p{margin-top:10px;font-weight:bold;color:#111827;}
+
+/* APP LAYOUT */
+.app{display:flex;height:100vh;}
+.sidebar{width:220px;background:#111827;color:white;display:flex;flex-direction:column;}
+.sidebar .brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:bold;padding:15px;}
+.sidebar nav{flex:1;display:flex;flex-direction:column;}
+.sidebar nav button{padding:15px;text-align:left;border:none;background:none;color:white;font-size:15px;display:flex;align-items:center;gap:10px;}
+.sidebar nav button i{width:20px;}
+.sidebar nav button.active,.sidebar nav button:hover{background:#1f2937;}
+
+/* MAIN AREA */
+.main{flex:1;display:flex;flex-direction:column;}
+.topbar{height:60px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 20px;box-shadow:0 2px 5px rgba(0,0,0,0.1);position:relative;z-index:10;}
+.topbar h2{margin:0;font-size:20px;color:#111827;}
+.userBox{display:flex;align-items:center;gap:10px;position:relative;cursor:pointer;}
+.userBox .avatar{width:35px;height:35px;border-radius:50%;background:#4b5563;color:white;display:flex;justify-content:center;align-items:center;font-weight:bold;}
+.userBox .userInfo{display:flex;flex-direction:column;line-height:1;}
+.userBox .dropdown{position:absolute;top:50px;right:0;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,0.2);border-radius:5px;overflow:hidden;display:none;flex-direction:column;}
+.userBox .dropdown.show{display:flex;}
+.userBox .dropdown button{border:none;background:none;padding:10px 20px;text-align:left;cursor:pointer;transition:0.2s;color:#111827;}
+.userBox .dropdown button:hover{background:#f3f4f6;}
+
+/* PAGES */
+.page{flex:1;padding:20px;overflow:auto;}
+.cards{display:flex;gap:20px;margin-bottom:20px;}
+.card{flex:1;padding:20px;background:#fff;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,0.1);text-align:center;}
+.card b{display:block;font-size:16px;color:#4b5563;margin-bottom:5px;}
+.card p{font-size:24px;font-weight:bold;color:#111827;}
+
+/* FORM INPUTS */
+input, select{padding:10px;border-radius:5px;border:1px solid #d1d5db;margin-right:10px;}
+button{padding:8px 15px;border-radius:5px;border:none;background:#2563eb;color:white;font-weight:bold;transition:0.3s;}
+button:hover{background:#1d4ed8;}
+button.delete{background:#ef4444;}button.delete:hover{background:#b91c1c;}
+button.edit{background:#f59e0b;}button.edit:hover{background:#b45309;}
+
+/* TABLES */
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 5px rgba(0,0,0,0.1);}
+thead{background:#e5e7eb;}
+thead th{padding:10px;text-align:left;color:#374151;}
+tbody td{padding:10px;border-top:1px solid #e5e7eb;color:#111827;}
+tbody tr:hover{background:#f9fafb;}
+
+/* MODAL LOGIN */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;justify-content:center;align-items:center;opacity:0;pointer-events:none;transition:0.3s;}
+.modal.show{opacity:1;pointer-events:auto;}
+.modalBox{background:#fff;padding:20px;border-radius:8px;width:300px;display:flex;flex-direction:column;gap:10px;}
+.modalBox input{width:100%;border:1px solid #d1d5db;border-radius:5px;padding:10px;}
+.modalBox button{width:100%;}
+
+/* PRODUCT & DEPO FORMS */
+.productForm,.depoForm,.settingsForm{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+.settingsForm select{min-width:150px;}
+
+/* DARK THEME */
+body.dark{background:#1f2937;color:#f9fafb;}
+body.dark .sidebar{background:#111827;}
+body.dark .sidebar nav button.active,body.dark .sidebar nav button:hover{background:#374151;}
+body.dark .topbar{background:#111827;color:white;}
+body.dark input, body.dark select{background:#374151;color:white;border:1px solid #6b7280;}
+body.dark table{background:#374151;color:white;}
+body.dark thead{background:#4b5563;}
+body.dark tbody tr:hover{background:#4b5563;}
+body.dark .modalBox{background:#374151;color:white;}
+
+/* HIDE FOR NON-ADMIN */
+.admin-only{display:inline;}
